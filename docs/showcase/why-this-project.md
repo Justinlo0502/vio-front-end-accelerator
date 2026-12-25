@@ -133,7 +133,7 @@ Frames load into the ARM's memory first, so storage and network speed do not aff
 
 1. Keep the current plan and block list.
 2. Keep the per-point starting offset in the tracker design.
-3. Make gyro help the headline, described as a measured hardware saving and never as an invention.
+3. Make gyro help the headline, described as a measured saving in tracking work and never as an invention.
 4. Make the DE1-SoC's ARM and the 2026 DE1-SoC paper the two main comparisons.
 5. Say "inspired by Navion", never "better than Navion".
 
