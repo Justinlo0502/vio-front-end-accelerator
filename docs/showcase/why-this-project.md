@@ -1,6 +1,6 @@
 # Why build this accelerator, and what to show
 
-_Draft, 24 December 2026. Our design has no measured results yet. Every number about it below is a target or an estimate._
+_Draft, 24 December 2026. Our tracker results come from the M1 software models on EuRoC video. Speed, power and size figures for our hardware are still targets or estimates._
 
 ## The short answer
 
@@ -9,10 +9,10 @@ _Draft, 24 December 2026. Our design has no measured results yet. Every number a
 **It can still stand out in three ways:**
 
 1. **Do more on the same cheap board.** The closest DE1-SoC project runs at 424×240 with a one-level pyramid at 19.7 fps. Our target is 752×480 with three levels, first at 20 fps and then at 60.
-2. **Use the gyro to help the tracker, and measure exactly what that buys.** The idea exists already. A clear, public measurement of how much hardware work it saves is what we could add.
+2. **Use the gyro to help the tracker, and measure exactly what that buys.** The idea exists already. On fast flight, the M1 models placed 92.6% of points correctly with the gyro and two pyramid levels, against 82.3% without it and three. The worst case is a third of the iterations.
 3. **Make it checkable.** Anyone should be able to run the recorded data and see the RTL match the model bit for bit. Few of the projects below offer that.
 
-**Recommended pitch, to use only once it is measured:** "An open, bit-exact motion tracker on a student FPGA board that uses the gyro to keep tracking through fast turns, with less work per point."
+**Recommended pitch, once the hardware exists:** "An open, bit-exact motion tracker on a student FPGA board that uses the gyro to keep tracking through fast turns, with less work per point."
 
 ## Why do this at all
 
@@ -66,24 +66,24 @@ Lucas-Kanade starts from a guess and improves it in small steps. It normally gue
 
 The gyro measures the turn directly. The ARM can use it to predict where each point went, and the hardware starts there. [IMU-aided tracking dates from 2009](https://www.cs.cmu.edu/~myung/IMU_KLT/) in CPU and GPU software. Navion, as far as I could find, uses its gyro to reject bad matches rather than to aim the tracker.
 
-I ran a small test to see whether this deserves a place in the plan:
+M1 tested this with the fixed-point model on two slices of real EuRoC flight:
 
-| Image motion caused by turning | No gyro: 3 levels × 10 steps | With gyro: 2 levels × 3 steps |
+| Points placed within 1 px of the reference | Easy flight | Fast flight |
 | --- | --- | --- |
-| 5 px per frame | 99.7% | 100.0% |
-| 15 px per frame | 87.4% | 99.8% |
-| 25 px per frame | 58.0% | 99.7% |
-| 40 px per frame | 26.0% | 98.9% |
-| 60 px per frame | 9.0% | 96.9% |
-| **Maximum pixel visits per point** | **6,750** | **1,350** |
+| No gyro, 3 levels, up to 10 iterations per level | 97.4% | 82.3% |
+| **With gyro, 2 levels, up to 5 iterations per level** | 99.4% | **92.6%** |
+| With gyro, 3 levels, up to 10 iterations per level | 99.5% | 94.5% |
+| No gyro, 2 levels, up to 5 iterations per level | 81.5% | 42.1% |
 
-_Share of points landing within 1 px of the true position._
+On the fast slice this means:
 
-**This is a toy test, not a project result.** It rotates six still photos and uses OpenCV's floating-point tracker. The simulated gyro has a 3% scale error and a small bias, and there are 3 px of motion it cannot see. Real flights add blur, depth, timing error and moving objects. For scale, turning at 1 rad/s moves the image about 23 px per frame at 20 fps, but only about 8 px at 60 fps. The benefit should therefore shrink at 60 fps.
+- **More accuracy with a smaller worst case.** The limit falls from 30 iterations per point to 10. The average falls by less, from 11.1 to 5.9.
+- **The gain is largest in fast turns.** Where points moved more than 30 px in one frame, correct points rose from 32% to 89% with two levels, and to 94% with three.
+- **More points survive.** The full three-level tracker kept 86.2% of points per frame with the gyro and 78.3% without. OpenCV without the gyro kept 83.9%.
 
-**Decision rule:** M1 should test this on an easy EuRoC slice and a fast-turning one. If the gyro does not clearly keep more points or cut the work, drop it and lead with the same-board comparison.
+**Limits of this result.** The reference was a stronger OpenCV setup, not true positions. It could not score 16% of the fast corners, which were probably the hardest, so real rates will be lower for both methods. The gyro offset came from the calmest second of each recording. Both slices come from one room. At 60 fps points move less between frames, so the benefit should shrink. The method and full tables are in the M1 report, `docs/m1/report.md`.
 
-The hardware cost should be small: one starting offset per point, which the architecture draft already includes. The M1 models will run the test on EuRoC.
+The hardware needs one starting offset per point, which the architecture draft already includes.
 
 A second, optional extra is a quality score with each track. The tracker already computes the numbers it needs. [One study](https://arxiv.org/pdf/2204.02256) used them to improve average rotation error by 10–19% on a driving dataset, leaving out one failed sequence. [Another](https://arxiv.org/pdf/2311.03722), using a different score, gained almost nothing on EuRoC. Treat this as an experiment, not a headline.
 
@@ -98,7 +98,7 @@ A laptop shows one EuRoC flight in two panes, both processed on the same DE1-SoC
 
 Points are drawn with short trails, green when tracked and red when lost. Under each pane are live figures: frames per second, delay, points kept, and ARM load. A light shows whether the FPGA's output matches the fixed-point model for every frame.
 
-Then comes the moment people remember: **switch the gyro help off during a fast turn, and on again.** If M1 supports the idea, viewers see points die and then survive.
+Then comes the moment people remember: **switch the gyro help off during a fast turn, and on again.** On the fast M1 slice, the gyro raised points kept per frame from 78.3% to 86.2%, so the difference should be visible.
 
 EuRoC's [rights statement](https://www.research-collection.ethz.ch/entities/researchdata/bcaf173e-5dac-484b-bc37-faf97a594f1f) is "In Copyright - Non-Commercial Use Permitted". Keep the data out of the repo, credit the authors in any video, and do not use the footage commercially.
 
@@ -108,7 +108,7 @@ Frames load into the ARM's memory first, so storage and network speed do not aff
 
 | Milestone | Demo | Needs |
 | --- | --- | --- |
-| M1 | Overlay video, gyro help off and on, with an error graph | Laptop only |
+| M1 (made) | Side-by-side overlay video, gyro help off and on | Laptop only |
 | M2–M3 | The same video drawn from RTL simulation output, with the match light and a cycle count | Laptop only |
 | M4 | The two-pane race above | DE1-SoC |
 | M5 | Shake the camera by hand and draw the path on the laptop | Camera and IMU |
@@ -133,11 +133,10 @@ Frames load into the ARM's memory first, so storage and network speed do not aff
 
 1. Keep the current plan and block list.
 2. Keep the per-point starting offset in the tracker design.
-3. Let M1 decide whether the gyro is the headline.
+3. Make gyro help the headline, described as a measured hardware saving and never as an invention.
 4. Make the DE1-SoC's ARM and the 2026 DE1-SoC paper the two main comparisons.
 5. Say "inspired by Navion", never "better than Navion".
 
 ## Limits of this survey
 
 - For Gong et al., I could read only the abstract. I read parts of some longer papers, and pulled figures from them with an automated reader, so check any figure against its paper before quoting it publicly.
-- The toy test script is [`gyro_seed_toy.py`](gyro_seed_toy.py). It needs `numpy`, `opencv-python-headless` and `scikit-image`.
