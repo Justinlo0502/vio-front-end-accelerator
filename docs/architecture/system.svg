@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 960" width="1640" height="960" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1640" height="960" fill="#fff"/>
+<text x="30" y="40" font-size="24" font-weight="bold" fill="#0f172a">System block diagram</text>
+<rect x="200" y="70" width="1190" height="600" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 5"/><text x="212" y="90" font-size="14" fill="#475569">FPGA fabric, clk = 100 MHz goal</text>
+<rect x="30" y="110" width="130" height="80" rx="5" fill="#e5e7eb" stroke="#334155" stroke-width="1.5"/>
+<text x="95.0" y="146.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">MT9V034</text>
+<text x="95.0" y="164.0" font-size="13" text-anchor="middle" fill="#334155">camera, 10-bit</text>
+<rect x="220" y="110" width="150" height="80" rx="5" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="295.0" y="146.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">cam_capture</text>
+<text x="295.0" y="164.0" font-size="13" text-anchor="middle" fill="#334155">clock crossing FIFO</text>
+<rect x="220" y="230" width="150" height="80" rx="5" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="295.0" y="266.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">frame_dma_rd</text>
+<text x="295.0" y="284.0" font-size="13" text-anchor="middle" fill="#334155">replay from ARM RAM</text>
+<rect x="410" y="170" width="90" height="80" rx="5" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="455.0" y="206.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">source</text>
+<text x="455.0" y="224.0" font-size="13" text-anchor="middle" fill="#334155">mux</text>
+<rect x="710" y="170" width="120" height="80" rx="5" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="770.0" y="206.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">pyr_down 1</text>
+<text x="770.0" y="224.0" font-size="13" text-anchor="middle" fill="#334155">376×240</text>
+<rect x="870" y="170" width="120" height="80" rx="5" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="930.0" y="206.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">pyr_down 2</text>
+<text x="930.0" y="224.0" font-size="13" text-anchor="middle" fill="#334155">188×120</text>
+<rect x="1040" y="110" width="130" height="200" rx="5" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="1105.0" y="197.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">frame_writer</text>
+<text x="1105.0" y="215.0" font-size="13" text-anchor="middle" fill="#334155">3 line FIFOs</text>
+<text x="1105.0" y="233.0" font-size="13" text-anchor="middle" fill="#334155">94-word bursts</text>
+<rect x="1230" y="110" width="140" height="200" rx="5" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="1300.0" y="197.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">sdram_arb</text>
+<text x="1300.0" y="215.0" font-size="13" text-anchor="middle" fill="#334155">+ sdram_ctrl</text>
+<text x="1300.0" y="233.0" font-size="13" text-anchor="middle" fill="#334155">2 pixels/cycle peak</text>
+<rect x="1470" y="150" width="140" height="120" rx="5" fill="#e5e7eb" stroke="#334155" stroke-width="1.5"/>
+<text x="1540.0" y="197.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">SDRAM</text>
+<text x="1540.0" y="215.0" font-size="13" text-anchor="middle" fill="#334155">64 MB, 16-bit</text>
+<text x="1540.0" y="233.0" font-size="13" text-anchor="middle" fill="#334155">4 frame slots</text>
+<polyline points="160,150 220,150" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="370,150 390,150 390,190 410,190" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="370,270 390,270 390,230 410,230" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="500,210 710,210" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="830,210 870,210" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="990,210 1040,210" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="685,210 685,130 1040,130" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="780" y="122" font-size="13" text-anchor="middle" fill="#0f172a">level 0</text>
+<polyline points="850,210 850,152 1040,152" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="950" y="146" font-size="13" text-anchor="middle" fill="#0f172a">level 1</text>
+<text x="1015" y="228" font-size="12" text-anchor="middle" fill="#0f172a">level 2</text>
+<polyline points="1170,210 1230,210" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="1370,210 1470,210" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="1420" y="200" font-size="13" text-anchor="middle" fill="#0f172a">pins</text>
+<polyline points="685,210 685,390 660,390" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="520" y="350" width="140" height="80" rx="5" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="590.0" y="386.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">corner_detect</text>
+<text x="590.0" y="404.0" font-size="13" text-anchor="middle" fill="#334155">Shi-Tomasi score</text>
+<rect x="520" y="480" width="140" height="80" rx="5" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="590.0" y="516.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">corner_grid</text>
+<text x="590.0" y="534.0" font-size="13" text-anchor="middle" fill="#334155">best of 160 cells</text>
+<polyline points="590,430 590,480" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="760" y="380" width="150" height="150" rx="5" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="835.0" y="433.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">track_mgr</text>
+<text x="835.0" y="451.0" font-size="13" text-anchor="middle" fill="#334155">100-point table</text>
+<text x="835.0" y="469.0" font-size="13" text-anchor="middle" fill="#334155">IDs, lost, refill</text>
+<text x="835.0" y="487.0" font-size="13" text-anchor="middle" fill="#334155">seed table</text>
+<polyline points="660,520 760,520" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="512" font-size="13" text-anchor="middle" fill="#0f172a">corners</text>
+<rect x="1000" y="380" width="150" height="150" rx="5" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="1075.0" y="433.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">lk_tracker</text>
+<text x="1075.0" y="451.0" font-size="13" text-anchor="middle" fill="#334155">optical flow</text>
+<text x="1075.0" y="469.0" font-size="13" text-anchor="middle" fill="#334155">15×15, 3 levels</text>
+<text x="1075.0" y="487.0" font-size="13" text-anchor="middle" fill="#334155">1 pixel/cycle</text>
+<polyline points="910,420 1000,420" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="955" y="411" font-size="13" text-anchor="middle" fill="#0f172a">trk_req</text>
+<polyline points="1000,490 910,490" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="955" y="508" font-size="13" text-anchor="middle" fill="#0f172a">trk_rsp</text>
+<rect x="1230" y="380" width="140" height="150" rx="5" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="1300.0" y="433.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">patch_fetch</text>
+<text x="1300.0" y="451.0" font-size="13" text-anchor="middle" fill="#334155">18×18 template</text>
+<text x="1300.0" y="469.0" font-size="13" text-anchor="middle" fill="#334155">32×32 search</text>
+<text x="1300.0" y="487.0" font-size="13" text-anchor="middle" fill="#334155">edge clamp</text>
+<polyline points="1150,420 1230,420" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="1198" y="411" font-size="11" text-anchor="middle" fill="#0f172a">patch_req</text>
+<polyline points="1230,490 1150,490" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="1198" y="508" font-size="11" text-anchor="middle" fill="#0f172a">patch_word</text>
+<polyline points="1300,380 1300,310" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="1312" y="350" font-size="13" text-anchor="start" fill="#0f172a">read bursts</text>
+<rect x="1000" y="570" width="150" height="70" rx="5" fill="#ede9fe" stroke="#334155" stroke-width="1.5"/>
+<text x="1075.0" y="601.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">frame_sched</text>
+<text x="1075.0" y="619.0" font-size="13" text-anchor="middle" fill="#334155">slot ownership</text>
+<polyline points="1105,310 1105,345 1166,345 1166,605 1150,605" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="1175" y="570" font-size="13" text-anchor="start" fill="#0f172a">frame_stored</text>
+<polyline points="1000,605 880,605 880,530" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="940" y="597" font-size="13" text-anchor="middle" fill="#0f172a">frame_go</text>
+<rect x="220" y="480" width="150" height="80" rx="5" fill="#ede9fe" stroke="#334155" stroke-width="1.5"/>
+<text x="295.0" y="516.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">imu_if</text>
+<text x="295.0" y="534.0" font-size="13" text-anchor="middle" fill="#334155">SPI or replayed</text>
+<rect x="30" y="480" width="130" height="80" rx="5" fill="#e5e7eb" stroke="#334155" stroke-width="1.5"/>
+<text x="95.0" y="516.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">IMU</text>
+<text x="95.0" y="534.0" font-size="13" text-anchor="middle" fill="#334155">gyro + accel</text>
+<polyline points="160,520 220,520" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="400" y="600" width="440" height="50" rx="5" fill="#ede9fe" stroke="#334155" stroke-width="1.5"/>
+<text x="620.0" y="630.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">csr + result buffer</text>
+<polyline points="295,560 295,625 400,625" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="800,530 800,600" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="792" y="570" font-size="13" text-anchor="end" fill="#0f172a">results, seeds</text>
+<rect x="200" y="720" width="1190" height="190" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 5"/><text x="212" y="740" font-size="14" fill="#475569">ARM (HPS) software on Linux</text>
+<rect x="230" y="765" width="190" height="110" rx="5" fill="#fee2e2" stroke="#334155" stroke-width="1.5"/>
+<text x="325.0" y="807.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">Frame player</text>
+<text x="325.0" y="825.0" font-size="13" text-anchor="middle" fill="#334155">EuRoC frames in DDR3</text>
+<text x="325.0" y="843.0" font-size="13" text-anchor="middle" fill="#334155">(M4 only)</text>
+<rect x="500" y="765" width="240" height="110" rx="5" fill="#fee2e2" stroke="#334155" stroke-width="1.5"/>
+<text x="620.0" y="807.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">Driver + gyro seeds</text>
+<text x="620.0" y="825.0" font-size="13" text-anchor="middle" fill="#334155">reads results, writes</text>
+<text x="620.0" y="843.0" font-size="13" text-anchor="middle" fill="#334155">one seed per point</text>
+<rect x="820" y="765" width="220" height="110" rx="5" fill="#fee2e2" stroke="#334155" stroke-width="1.5"/>
+<text x="930.0" y="816.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">Outlier rejection</text>
+<text x="930.0" y="834.0" font-size="13" text-anchor="middle" fill="#334155">RANSAC, undistort points</text>
+<rect x="1120" y="765" width="220" height="110" rx="5" fill="#fee2e2" stroke="#334155" stroke-width="1.5"/>
+<text x="1230.0" y="816.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">Network sender</text>
+<text x="1230.0" y="834.0" font-size="13" text-anchor="middle" fill="#334155">Ethernet</text>
+<rect x="1470" y="765" width="140" height="110" rx="5" fill="#e5e7eb" stroke="#334155" stroke-width="1.5"/>
+<text x="1540.0" y="807.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">Laptop</text>
+<text x="1540.0" y="825.0" font-size="13" text-anchor="middle" fill="#334155">position filter</text>
+<text x="1540.0" y="843.0" font-size="13" text-anchor="middle" fill="#334155">path display</text>
+<polyline points="620,650 620,765" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="632" y="700" font-size="13" text-anchor="start" fill="#0f172a">Avalon-MM registers</text>
+<polyline points="420,790 450,790 450,697 180,697 180,270 220,270" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="300" y="712" font-size="12" text-anchor="middle" fill="#0f172a">frames over the HPS memory port</text>
+<polyline points="740,820 820,820" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="1040,820 1120,820" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="1340,820 1470,820" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="930" width="18" height="14" fill="#dbeafe" stroke="#334155"/>
+<text x="55" y="942" font-size="13" text-anchor="start" fill="#0f172a">pixel stream</text>
+<rect x="161.4" y="930" width="18" height="14" fill="#dcfce7" stroke="#334155"/>
+<text x="186.4" y="942" font-size="13" text-anchor="start" fill="#0f172a">memory</text>
+<rect x="249.60000000000002" y="930" width="18" height="14" fill="#fde68a" stroke="#334155"/>
+<text x="274.6" y="942" font-size="13" text-anchor="start" fill="#0f172a">tracking</text>
+<rect x="352.20000000000005" y="930" width="18" height="14" fill="#ede9fe" stroke="#334155"/>
+<text x="377.20000000000005" y="942" font-size="13" text-anchor="start" fill="#0f172a">control and registers</text>
+<rect x="548.4000000000001" y="930" width="18" height="14" fill="#fee2e2" stroke="#334155"/>
+<text x="573.4000000000001" y="942" font-size="13" text-anchor="start" fill="#0f172a">ARM software</text>
+<rect x="679.8000000000001" y="930" width="18" height="14" fill="#e5e7eb" stroke="#334155"/>
+<text x="704.8000000000001" y="942" font-size="13" text-anchor="start" fill="#0f172a">outside the FPGA</text>
+<text x="840" y="942" font-size="13" text-anchor="start" fill="#0f172a">Solid lines: valid/ready streams or memory bursts. Dashed: frame-level control.</text>
+</svg>
