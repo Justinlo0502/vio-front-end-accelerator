@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 790" width="1210" height="790" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1210" height="790" fill="#fff"/>
+<text x="30" y="40" font-size="24" font-weight="bold" fill="#0f172a">lk_tracker internals</text>
+<rect x="180" y="70" width="1000" height="620" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 5"/><text x="192" y="90" font-size="14" fill="#475569">lk_tracker</text>
+<rect x="20" y="130" width="130" height="70" rx="5" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="85.0" y="170.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">patch_fetch</text>
+<rect x="210" y="110" width="190" height="110" rx="5" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="305.0" y="152.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">lk_patch_ram T</text>
+<text x="305.0" y="170.0" font-size="13" text-anchor="middle" fill="#334155">18×18 × 8 bit</text>
+<text x="305.0" y="188.0" font-size="13" text-anchor="middle" fill="#334155">4 banks (even/odd x, y)</text>
+<rect x="210" y="270" width="190" height="110" rx="5" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="305.0" y="312.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">lk_patch_ram S</text>
+<text x="305.0" y="330.0" font-size="13" text-anchor="middle" fill="#334155">32×32 × 8 bit</text>
+<text x="305.0" y="348.0" font-size="13" text-anchor="middle" fill="#334155">4 banks (even/odd x, y)</text>
+<polyline points="150,165 210,165" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="180,165 180,325 210,325" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="90" y="118" font-size="12" text-anchor="middle" fill="#0f172a">2 pixels/cycle</text>
+<rect x="460" y="190" width="150" height="110" rx="5" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="535.0" y="232.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">lk_interp</text>
+<text x="535.0" y="250.0" font-size="13" text-anchor="middle" fill="#334155">4 pixels in,</text>
+<text x="535.0" y="268.0" font-size="13" text-anchor="middle" fill="#334155">1 value out, u8.6</text>
+<polyline points="400,165 430,165 430,220 460,220" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="400,325 430,325 430,270 460,270" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="700" y="110" width="170" height="90" rx="5" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="785.0" y="142.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">lk_grad</text>
+<text x="785.0" y="160.0" font-size="13" text-anchor="middle" fill="#334155">2 line buffers,</text>
+<text x="785.0" y="178.0" font-size="13" text-anchor="middle" fill="#334155">Scharr 3×3</text>
+<polyline points="610,220 650,220 650,155 700,155" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="655" y="146" font-size="13" text-anchor="end" fill="#0f172a">I (17×17)</text>
+<rect x="930" y="110" width="170" height="90" rx="5" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="1015.0" y="142.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">window store</text>
+<text x="1015.0" y="160.0" font-size="13" text-anchor="middle" fill="#334155">225 × {I, gx, gy}</text>
+<text x="1015.0" y="178.0" font-size="13" text-anchor="middle" fill="#334155">40 bits wide</text>
+<polyline points="870,155 930,155" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="700" y="300" width="170" height="110" rx="5" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="785.0" y="342.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">residual</text>
+<text x="785.0" y="360.0" font-size="13" text-anchor="middle" fill="#334155">r = I − J</text>
+<text x="785.0" y="378.0" font-size="13" text-anchor="middle" fill="#334155">per pixel</text>
+<polyline points="610,270 650,270 650,370 700,370" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="642" y="362" font-size="13" text-anchor="end" fill="#0f172a">J (15×15)</text>
+<polyline points="1015,200 1015,250 785,250 785,300" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="900" y="242" font-size="13" text-anchor="middle" fill="#0f172a">I, gx, gy</text>
+<rect x="930" y="300" width="170" height="110" rx="5" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="1015.0" y="342.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">lk_accum</text>
+<text x="1015.0" y="360.0" font-size="13" text-anchor="middle" fill="#334155">Σ r·gx, Σ r·gy,</text>
+<text x="1015.0" y="378.0" font-size="13" text-anchor="middle" fill="#334155">Σ |r|, and A once</text>
+<polyline points="870,355 930,355" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="1060,200 1060,300" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="1068" y="265" font-size="13" text-anchor="start" fill="#0f172a">gx, gy</text>
+<rect x="930" y="480" width="170" height="120" rx="5" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="1015.0" y="518.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">lk_solve</text>
+<text x="1015.0" y="536.0" font-size="13" text-anchor="middle" fill="#334155">texture test,</text>
+<text x="1015.0" y="554.0" font-size="13" text-anchor="middle" fill="#334155">normalise,</text>
+<text x="1015.0" y="572.0" font-size="13" text-anchor="middle" fill="#334155">serial divide</text>
+<polyline points="1015,410 1015,480" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="1025" y="450" font-size="13" text-anchor="start" fill="#0f172a">A, b</text>
+<rect x="700" y="490" width="170" height="100" rx="5" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="785.0" y="527.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">position q</text>
+<text x="785.0" y="545.0" font-size="13" text-anchor="middle" fill="#334155">q ← q + d</text>
+<text x="785.0" y="563.0" font-size="13" text-anchor="middle" fill="#334155">range check, stop test</text>
+<polyline points="930,540 870,540" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="900" y="531" font-size="13" text-anchor="middle" fill="#0f172a">d</text>
+<rect x="210" y="470" width="400" height="140" rx="5" fill="#ede9fe" stroke="#334155" stroke-width="1.5"/>
+<text x="410.0" y="518.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">lk_ctrl</text>
+<text x="410.0" y="536.0" font-size="13" text-anchor="middle" fill="#334155">for L = 2, 1, 0:  fetch T and S, build template,</text>
+<text x="410.0" y="554.0" font-size="13" text-anchor="middle" fill="#334155">then loop up to 10 times: residual pass, solve, step</text>
+<text x="410.0" y="572.0" font-size="13" text-anchor="middle" fill="#334155">scales q by 2 between levels, sets status</text>
+<polyline points="700,540 610,540" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="655" y="531" font-size="13" text-anchor="middle" fill="#0f172a">q</text>
+<polyline points="305,470 305,380" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="315" y="430" font-size="13" text-anchor="start" fill="#0f172a">read address</text>
+<polyline points="535,470 535,300" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="545" y="430" font-size="13" text-anchor="start" fill="#0f172a">fraction</text>
+<rect x="20" y="500" width="130" height="80" rx="5" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="85.0" y="545.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">track_mgr</text>
+<polyline points="150,540 210,540" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="85" y="602" font-size="12" text-anchor="middle" fill="#0f172a">trk_req, trk_rsp</text>
+<polyline points="240,470 240,425 85,425 85,200" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="100" y="418" font-size="13" text-anchor="start" fill="#0f172a">patch_req</text>
+<text x="200" y="650" font-size="14" text-anchor="start" fill="#0f172a">Cycle estimate per level: template 289 + pipeline; each iteration 225 + about 40. The interpolator is shared: first the template, then every residual pass.</text>
+<text x="200" y="672" font-size="14" text-anchor="start" fill="#0f172a">Interpolating before taking the gradient equals OpenCV's order apart from rounding, and needs one interpolator instead of three.</text>
+<rect x="30" y="715" width="18" height="14" fill="#dcfce7" stroke="#334155"/>
+<text x="55" y="727" font-size="13" text-anchor="start" fill="#0f172a">memory</text>
+<rect x="118.2" y="715" width="18" height="14" fill="#fde68a" stroke="#334155"/>
+<text x="143.2" y="727" font-size="13" text-anchor="start" fill="#0f172a">arithmetic</text>
+<rect x="235.2" y="715" width="18" height="14" fill="#ede9fe" stroke="#334155"/>
+<text x="260.2" y="727" font-size="13" text-anchor="start" fill="#0f172a">control</text>
+<text x="30" y="765" font-size="13" text-anchor="start" fill="#0f172a">Widths are proposals until M1. Block names match the pull requests in work-split.md.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2Mjc5MGI0OS02ZWVmLTRiYWYtYTkzNC1mM2YwMWVlMTJiMWUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBYLDmL7vjeRQjKbgvQTzyUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1ZWYzYjEzMC02NWMzLTRmZGItYjIyMC1mYWNhOWM2ZWQ5ZTFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoAHb2d8gEVJ7Kuu40lrf2pgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggPl1YFF/n20W/6b3wsgDDamSgW4Ra3nW9hnbbO9QGzYqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGrWlOwrhNL7pfXRHOuSofMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILCbj/wLVTlqLVkL9cO5hGe9Js4TqrbbQrUf528+jSgYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSYGZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjYyNzkwYjQ5LTZlZWYtNGJhZi1hOTM0LWYzZjAxZWUxMmIxZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjJlY2EwM2UzLTg2NzMtNGE0OC05NjhmLWQwODJkZWJmYWY0NnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA+XVgUX+fbRb/pvfCyAMNqZKBbhFredb2Gdts71AbNiqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgggpWZVg/0AxM1lABf/7HaIr0+L3TDN/BxwBUnrvIdkNSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggLsy9AQcCFnHJcMO025zwV1iZgydGAwEYETpi3hrX3jx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQO86nPGkawDZmT5cqIkCsChlcLwK8C9sgmpCiCjZWETPj2pxc4wgLj5QKNAb/Q0E1WyDZ9xNkt83VjYJTmXLxGw=</c2pa:manifest></metadata></svg>
