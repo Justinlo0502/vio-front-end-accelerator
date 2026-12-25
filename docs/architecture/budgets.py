@@ -43,12 +43,15 @@ for fps in (20, 60):
           f" total {100*(wr+rd+ref)/per:.1f}%;  data {pyr*fps/1e6:.1f} + "
           f"{LV*N*fps*2*(S*sw+T*tw)/1e6:.1f} MB/s of 200 peak")
 
-print("\nworst-case widths")
-g = 16 * 255
+print("\nbusiest frames measured in M1 (iteration counts from docs/m1/report.md, cycles estimated)")
+for name, iters, lv in (("no gyro, 3 levels", 2059, 3), ("gyro, 2 levels x 5", 949, 2)):
+    c = iters * it + N * lv * (tmpl + SETUP) + N * fetch * CONTENTION * lv / LV
+    print(f"{name:20s}{c:9.0f} cycles = {c/CLK*1e3:.1f} ms = {100*c*60/CLK:.0f}% of a 60 fps frame")
+
 import math
-def s(v): return math.floor(math.log2(v)) + 2
-print("gradient", g, "signed bits", s(g))
-print("G diag max", g*g*WIN*WIN, "signed bits", s(g*g*WIN*WIN))
-print("b max", g*255*64*WIN*WIN, "signed bits", s(g*255*64*WIN*WIN))
-print("residual sum max", 255*64*WIN*WIN, "unsigned bits", s(255*64*WIN*WIN)-1)
-print("camera: ", 444154/26.66e6*1e3, "ms/frame;", 1/(444154/26.66e6), "fps")
+def signed(v): return math.floor(math.log2(v)) + 2
+g, p = 1020, 255 * 16          # largest s7.3 gradient and u8.4 pixel
+print("\nworst-case widths, bits")
+print("gradient", signed(g), " A11/A22", signed(g*g*WIN*WIN) - 1, " A12", signed(g*g*WIN*WIN),
+      " b", signed(g*p*WIN*WIN), " sad", signed(p*WIN*WIN) - 1)
+print(f"camera {444154/26.66e6*1e3:.2f} ms/frame")

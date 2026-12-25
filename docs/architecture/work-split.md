@@ -15,7 +15,7 @@ Shared code lives in `rtl/common/` and changes only in its own PR. Build files f
 | 1 | M2 | `common`: `vio_pkg`, `stream_sva`, FIFO, RAM wrappers | M1 formats approved |
 | 2 | M2 | `lk_patch_ram` + `lk_interp`; `lk_grad` + `lk_accum`; `lk_solve` | wave 1 |
 | 3 | M2 | `lk_tracker` (control and assembly) with end-to-end vectors | wave 2 |
-| 4 | M3 | `cam_capture` + simulated MT9V034; `img_clean` + `pyr_down`; `corner_detect` + `corner_grid`; `sdram_ctrl` + `sdram_arb`; `patch_fetch`; `frame_writer`; `track_mgr` + `frame_sched` | wave 1 |
+| 4 | M3 | `cam_capture` + simulated MT9V034; `pyr_down`; `corner_detect` + `corner_grid`; `sdram_ctrl` + `sdram_arb`; `patch_fetch`; `frame_writer`; `track_mgr` + `frame_sched` | wave 1 |
 | 5 | M3 | full pipeline top and frame-level simulation | waves 3 and 4 |
 | 6 | M4 | `frame_dma_rd`; `csr` + result buffer; `imu_if`; then the board top | wave 5 |
 

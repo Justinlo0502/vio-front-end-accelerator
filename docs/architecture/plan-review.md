@@ -29,3 +29,8 @@ Navion tracks up to 200 points with up to 30 iterations per level, handles stere
 ## Alternative considered: no external frame memory
 
 Using Navion's compression, all frames could sit in on-chip RAM. That would remove the SDRAM path. Navion reports about 6% more position error from cutting pixels to 5 bits. It would also use more than half of the block RAM and make every patch read decompress. Keep SDRAM for now, and test compression in the software model if there is time after M1.
+
+## After M1
+
+- The 3×3 cleanup filter gave no gain, so I left `img_clean` out of the design. This drops one item from the kickoff block list.
+- Gyro starts are worth building in. They also cut the hardware's work, because 2 levels and 5 iterations are then enough.
